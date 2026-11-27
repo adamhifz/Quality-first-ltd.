@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality First Ltd | Online Shopping</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    /* Quality First shop colours: red, black and white */
+    --gold: #E51C2A;
+    --gold-dark: #B5121B;
+    --gold-light: #FFF0F1;
+    --black: #151515;
+    --white: #FFFFFF;
+    --grey: #F5F5F5;
+    --text: #222222;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    /* Keep the homepage picture visible, with a light white veil for readability.
+       Save your chosen background photo in the same folder as index.html
+       and name it background.jpg. No blur filter is applied. */
+    background-color: var(--grey);
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.78),
+        rgba(255, 255, 255, 0.78)
+    ), url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input, select, textarea { font: inherit; }
+
+.top-message {
+    background: var(--black);
+    color: var(--gold);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.header {
+    background: var(--white);
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    color: var(--black);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+.logo span { color: var(--gold-dark); }
+
+.search-area {
+    flex: 1;
+    max-width: 650px;
+    display: flex;
+    background: #f2f2f2;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.search-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.search-area button {
+    border: none;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0 23px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.header-cart {
+    background: var(--black);
+    color: var(--gold);
+    border: none;
+    padding: 12px 17px;
+    border-radius: 5px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.navigation {
+    background: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 14px 10px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+.navigation a:hover { color: var(--gold); }
+
+.container {
+    width: 94%;
+    max-width: 1450px;
+    margin: 22px auto;
+}
+
+/* PROMOTIONAL BANNERS: FIXED SIDE PICTURES, ROTATING CENTER */
+.promotion-area {
+    display: grid;
+    grid-template-columns: 1fr 2.3fr 1fr;
+    gap: 10px;
+    height: 270px;
+    margin-bottom: 20px;
+}
+.promotion-side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+}
+.small-banner, .big-banner {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 7px;
+    background: #dedede;
+}
+.small-banner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+.big-banner {
+    height: 100%;
+    background: var(--black);
+}
+.promo-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+.promo-slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.promo-slide img, .promo-slide video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: var(--black);
+}
+.slider-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    z-index: 5;
+    padding: 0 12px;
+}
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+}
+.slider-dot.active { background: var(--gold); border-color: var(--gold); }
+/* FOUR TINY PICTURE FEATURE CARDS */
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    background: transparent;
+    padding: 0;
+    max-width: 620px;
+    margin: 0 auto 22px;
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.benefit {
+    min-width: 0;
+    overflow: hidden;
+    text-align: center;
+    padding: 0 0 6px;
+    background: var(--white);
+    border: 1px solid #e8e2d5;
+    border-radius: 7px;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.benefit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.benefit h3 {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 8px 4px 4px;
+}
+.benefit p {
+    color: #777;
+    font-size: 9px;
+    line-height: 1.25;
+    margin: 0 3px;
+}
+
+/* SECTION TITLES */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    color: var(--black);
+    font-weight: 800;
+}
+.section-heading span {
+    font-size: 12px;
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+
+/* CATEGORIES */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.category {
+    background: var(--white);
+    border: 1px solid #eee;
+    border-radius: 6px;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px 7px;
+    transition: 0.2s;
+}
+
+.category:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+.category-icon { font-size: 29px; margin-bottom: 10px; }
+.category h3 { font-size: 12px; line-height: 1.4; }
+
+/* AFRICAN MARKETPLACE */
+.african-market {
+    background: var(--black);
+    color: var(--white);
+    padding: 35px 25px;
+    border-radius: 7px;
+    margin-bottom: 35px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+}
+
+.african-market h2 {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.african-market p {
+    color: #eee;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.market-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 800;
+    padding: 12px 25px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* PRODUCT CATALOGUE */
+.products-section {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 35px;
+}
+
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.product-toolbar p { color: #777; font-size: 12px; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 7px;
+    overflow: hidden;
+    background: white;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 220px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222222;
+    font-size: 13px;
+    text-align: center;
+    padding: 10px;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+.product-info { padding: 13px; }
+
+/* WIG OPTIONS */
+.wig-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+}
+.wig-option {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.wig-option label {
+    color: #555;
+    font-size: 10px;
+    font-weight: 700;
+}
+.wig-option select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    color: #222;
+    font-size: 10px;
+}
+.wig-option-note {
+    grid-column: 1 / -1;
+    color: #777;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+.product-info h3 {
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 39px;
+    color: var(--black);
+}
+
+.product-translation {
+    font-size: 11px;
+    color: #777;
+    margin-top: 3px;
+    min-height: 17px;
+}
+
+.product-price {
+    color: var(--gold-dark);
+    font-size: 17px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.add-cart {
+    width: 100%;
+    border: none;
+    background: var(--black);
+    color: var(--gold);
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+.add-cart:hover { background: var(--gold-dark); color: white; }
+
+.no-results {
+    display: none;
+    padding: 30px;
+    text-align: center;
+    color: #777;
+    grid-column: 1 / -1;
+}/* CART */
+.cart-summary {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cart-summary strong { color: var(--black); }
+.cart-items { font-size: 12px; color: #555; margin-top: 8px; }
+
+/* LOCATION */
+.location-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 7px;
+    margin-bottom: 35px;
+    border-left: 4px solid var(--gold);
+}
+
+.location-section h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: var(--black);
+}
+
+.location-section p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.8;
+}
+
+/* CHECKOUT */
+.checkout-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 7px;
+    margin-bottom: 35px;
+    border-top: 4px solid var(--gold);
+}
+
+.checkout-section h2 {
+    color: var(--black);
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.checkout-intro {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 22px;
+    line-height: 1.7;
+}
+
+.checkout-subheading {
+    margin: 25px 0 15px;
+    color: var(--black);
+    font-size: 16px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.checkout-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checkout-field.full { grid-column: 1 / -1; }
+
+.checkout-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--black);
+}
+
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+}
+
+.checkout-field input:focus,
+.checkout-field select:focus,
+.checkout-field textarea:focus {
+    border-color: var(--gold-dark);
+}
+
+.payment-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.payment-option input { margin-top: 3px; }
+.payment-option strong { font-size: 13px; }
+.payment-option p { color: #777; font-size: 11px; margin-top: 4px; }
+
+.checkout-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 4px;
+    background: var(--black);
+    color: var(--gold);
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.checkout-message {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.checkout-note {
+    color: #777;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+/* CUSTOMER MESSAGING */
+.customer-chat {
+    width: 94%;
+    max-width: 1000px;
+    margin: 28px auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.customer-chat h2 { color: var(--gold-dark); margin-bottom: 8px; }
+.customer-chat p { color: #555; font-size: 13px; line-height: 1.6; margin-bottom: 14px; }
+.customer-chat-form { display: grid; gap: 10px; }
+.customer-chat-form input, .customer-chat-form textarea {
+    width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px;
+}
+.customer-chat-form textarea { min-height: 100px; resize: vertical; }
+.customer-chat-form button {
+    border: 0; border-radius: 5px; padding: 13px 18px;
+    background: var(--gold); color: white; font-weight: 800; cursor: pointer;
+}
+.customer-chat-form button:hover { background: var(--gold-dark); }
+
+/* CLICK-TO-ENLARGE PRODUCT PHOTO */
+.product-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+.product-lightbox.open { display: flex; }
+.product-lightbox img {
+    display: block;
+    max-width: min(92vw, 1100px);
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+}
+.lightbox-close {
+    position: absolute; top: 15px; right: 22px;
+    border: 0; background: transparent; color: white;
+    font-size: 38px; line-height: 1; cursor: pointer;
+}
+.lightbox-caption {
+    position: absolute; left: 20px; right: 20px; bottom: 10px;
+    color: white; text-align: center; font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 35px 5% 15px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    max-width: 1300px;
+    margin: 0 auto 30px;
+}
+
+.footer h3 {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.footer p, .footer a {
+    color: #ddd;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer a {
+    display: block;
+    text-decoration: none;
+}
+.footer a:hover { color: var(--gold); }
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 15px;
+    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .categories { grid-template-columns: repeat(3, 1fr); }
+    .promotion-area { grid-template-columns: 1fr 2fr 1fr; height: 210px; }
+}
+
+@media (max-width: 600px) {
+    .header { flex-wrap: wrap; padding: 15px 4%; gap: 12px; }
+    .logo { font-size: 21px; }
+    .search-area { order: 3; flex-basis: 100%; max-width: none; }
+    .navigation { gap: 15px; }
+    .promotion-area { grid-template-columns: 1fr; height: 210px; }
+    .promotion-side { display: none; }
+    .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .product-image { min-height: 190px; }
+    .categories { grid-template-columns: repeat(2, 1fr); }
+    .checkout-grid { grid-template-columns: 1fr; }
+    .footer-content { grid-template-columns: 1fr; gap: 25px; }
+    .products-section { padding: 13px; }
+    .customer-chat { padding: 17px; }
+    .product-lightbox { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-message">
+    QUALITY FIRST LTD — QUALITY PRODUCTS, GREAT VALUE
+</div>
+
+<header class="header" id="home">
+    <div class="logo">QUALITY FIRST <span>LTD</span></div>
+
+    <div class="search-area">
+        <input type="search" id="productSearch"
+        placeholder="Search for products / Buscar produtos...">
+        <button type="button" onclick="searchProducts()">SEARCH</button>
+    </div>
+
+    <button class="header-cart" type="button"
+    onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+        CART (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<nav class="navigation">
+    <a href="#home">HOME</a>
+    <a href="#categories">CATEGORIES</a>
+    <a href="#african-market">AFRICAN MARKETPLACE</a>
+    <a href="#promotional-videos">PROMOTIONAL VIDEOS</a>
+    <a href="#products">WIGS & HAIR</a>
+    <a href="#cosmetics">AFRICAN COSMETICS</a>
+    <a href="#african-foods">AFRICAN FOODS</a>
+    <a href="#cart">MY CART</a>
+    <a href="#checkout">CHECKOUT</a>
+    <a href="#customer-chat">MESSAGE US</a>
+    <a href="#contact">CONTACT</a>
+</nav>
+
+<main class="container">
+
+    <!-- SIDE PROMOTIONS STAY FIXED; THE CENTER ROTATES THROUGH PICTURES AND VIDEOS -->
+    <section class="promotion-area" id="promotional-videos" aria-label="Promotions">
+        <div class="promotion-side" aria-label="Left promotions">
+            <div class="small-banner"><img src="left-promotion1.jpg" alt="Left promotion 1"></div>
+            <div class="small-banner"><img src="left-promotion2.jpg" alt="Left promotion 2"></div>
+        </div>
+
+        <div class="big-banner" aria-live="polite">
+            <div class="promo-slide active" role="group" aria-roledescription="slide">
+                <img src="main-banner1.jpg" alt="Quality First promotion 1">
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <video class="promo-media" controls muted playsinline preload="metadata" aria-label="Promotional video 1">
+                    <source src="promo-video-1.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <img src="main-banner2.jpg" alt="Quality First promotion 2">
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <video class="promo-media" controls muted playsinline preload="metadata" aria-label="Promotional video 2">
+                    <source src="promo-video-2.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <img src="main-banner3.jpg" alt="Quality First promotion 3">
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <video class="promo-media" controls muted playsinline preload="metadata" aria-label="Promotional video 3">
+                    <source src="promo-video-3.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <img src="main-banner4.jpg" alt="Quality First promotion 4">
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <video class="promo-media" controls muted playsinline preload="metadata" aria-label="Promotional video 4">
+                    <source src="promo-video-4.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <img src="main-banner5.jpg" alt="Quality First promotion 5">
+            </div>
+            <div class="promo-slide" role="group" aria-roledescription="slide">
+                <video class="promo-media" controls muted playsinline preload="metadata" aria-label="Promotional video 5">
+                    <source src="promo-video-5.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+            </div>
+            <div class="slider-dots" aria-label="Choose a center promotion"></div>
+        </div>
+
+        <div class="promotion-side" aria-label="Right promotions">
+            <div class="small-banner"><img src="right-promotion1.png" alt="Right promotion 1"></div>
+            <div class="small-banner"><img src="right-promotion2.jpg" alt="Right promotion 2"></div>
+        </div>
+    </section>
+    <!-- FOUR FEATURE CARDS: TEXT ONLY; PICTURES REMOVED -->
+    <section class="benefits" aria-label="Why shop with Quality First Ltd">
+        <article class="benefit">
+            <h3>Quality Products</h3>
+            <p>Carefully selected items</p>
+        </article>
+        <article class="benefit">
+            <h3>African Marketplace</h3>
+            <p>Products from Africa</p>
+        </article>
+        <article class="benefit">
+            <h3>Payment Options</h3>
+            <p>PIX and card options</p>
+        </article>
+        <article class="benefit">
+            <h3>Customer Satisfaction</h3>
+            <p>Your happiness is our priority</p>
+        </article>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories">
+        <div class="section-heading">
+            <h2>SHOP BY CATEGORY</h2>
+            <span>QUALITY FIRST LTD</span>
+        </div>
+
+        <div class="categories">
+            <a class="category" href="#products" style="text-decoration:none;color:inherit">
+                <div class="category-icon">💇🏽‍♀️</div>
+                <h3>Wigs & Hair</h3>
+            </a>
+            <a class="category" href="#cosmetics" style="text-decoration:none;color:inherit">
+                <div class="category-icon">🧴</div>
+                <h3>African Cosmetics</h3>
+            </a>
+            <a class="category" href="#african-market" style="text-decoration:none;color:inherit">
+                <div class="category-icon">🌍</div>
+                <h3>African Products</h3>
+            </a>
+            <a class="category" href="#african-foods" style="text-decoration:none;color:inherit">
+                <div class="category-icon">🍲</div>
+                <h3>African Foods</h3>
+            </a>
+            <a class="category" href="#products" style="text-decoration:none;color:inherit">
+                <div class="category-icon">✨</div>
+                <h3>New Arrivals</h3>
+            </a>
+            <a class="category" href="#products" style="text-decoration:none;color:inherit">
+                <div class="category-icon">🔥</div>
+                <h3>Popular Items</h3>
+            </a>
+            <a class="category" href="#contact" style="text-decoration:none;color:inherit">
+                <div class="category-icon">📦</div>
+                <h3>Customer Service</h3>
+            </a>
+        </div>
+    </section>
+
+    <!-- AFRICAN MARKETPLACE -->
+    <section class="african-market" id="african-market">
+        <h2>AFRICAN MARKETPLACE</h2>
+        <p>
+            Discover products from Africa in one place.
+            From beauty and hair products to food, fashion and everyday essentials.
+            / Descubra produtos da África em um só lugar.
+            Beleza, cabelo, alimentos, moda e produtos essenciais.
+        </p>
+        <a href="#african-foods" class="market-button">
+            EXPLORE AFRICAN PRODUCTS
+        </a>
+    </section>
+
+    <!-- WIGS AND HAIR PRODUCTS -->
+    <section class="products-section" id="products">
+        <div class="section-heading">
+            <h2>WIGS & HAIR PRODUCTS</h2>
+            <span>SHOP NOW</span>
+        </div>
+
+        <div class="product-toolbar">
+            <p>Browse our hair and wig collection.</p>
+            <p id="productCount">46 products found / produtos encontrados</p>
+        </div>
+
+        <div class="product-grid"><!-- Add each product picture beside index.html using the exact filename shown in its image tag. -->
+<!-- WIG PRODUCTS -->
+<div class="product-card"><div class="product-image"><img src="zizi-braid.png" alt="Zizi Braid" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: zizi-braid.png';"></div><div class="product-info"><h3>Zizi Braid</h3><p class="product-price">R$ 35</p><button class="add-cart" onclick="addToCart(0)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="be-you-perfeicao.jpg" alt="Be You Perfeição" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: be-you-perfeicao.jpg';"></div><div class="product-info"><h3>Be You Perfeição</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(1)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="all-be-you-hair.jpg" alt="All Be You Hair" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: all-be-you-hair.jpg';"></div><div class="product-info"><h3>All Be You Hair</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(2)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="boho-goddess.jpg" alt="Boho Goddess" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: boho-goddess.jpg';"></div><div class="product-info"><h3>Boho Goddess</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(3)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="sleek-unica-adela.jpg" alt="Sleek Única (Adela)" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: sleek-unica-adela.jpg';"></div><div class="product-info"><h3>Sleek Única (Adela)</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(4)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="expression-super-braid-330gm.jpg" alt="Expression Super Braid (330gm)" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: expression-super-braid-330gm.jpg';"></div><div class="product-info"><h3>Expression Super Braid (330gm)</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(5)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="expression-rich-braid-230g.jpg" alt="Expression Rich Braid (230g)" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: expression-rich-braid-230g.jpg';"></div><div class="product-info"><h3>Expression Rich Braid (230g)</h3><p class="product-price">R$ 35</p><button class="add-cart" onclick="addToCart(6)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="fashion-classic-bio-fibra.jpg" alt="Fashion Classic (Bio Fibra)" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: fashion-classic-bio-fibra.jpg';"></div><div class="product-info"><h3>Fashion Classic (Bio Fibra)</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(7)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="fashion-classic-carnaval.jpg" alt="Fashion Classic Carnaval" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: fashion-classic-carnaval.jpg';"></div><div class="product-info"><h3>Fashion Classic Carnaval</h3><p class="product-price">R$ 80</p><button class="add-cart" onclick="addToCart(8)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="sleek-miracle.jpg" alt="Sleek Miracle" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: sleek-miracle.jpg';"></div><div class="product-info"><h3>Sleek Miracle</h3><p class="product-price">R$ 120</p><button class="add-cart" onclick="addToCart(9)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="zg-tex.jpg" alt="ZG Tex" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: zg-tex.jpg';"></div><div class="product-info"><h3>ZG Tex</h3><p class="product-price">R$ 40</p><button class="add-cart" onclick="addToCart(10)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="super-x.jpg" alt="Super X" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: super-x.jpg';"></div><div class="product-info"><h3>Super X</h3><p class="product-price">R$ 15</p><button class="add-cart" onclick="addToCart(11)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="hiper-x.jpg" alt="Hiper X" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: hiper-x.jpg';"></div><div class="product-info"><h3>Hiper X</h3><p class="product-price">R$ 15</p><button class="add-cart" onclick="addToCart(12)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="african-beauty.jpg" alt="African Beauty" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: african-beauty.jpg';"></div><div class="product-info"><h3>African Beauty</h3><p class="product-price">R$ 15</p><button class="add-cart" onclick="addToCart(13)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="afro-twist.jpg" alt="Afro Twist" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: afro-twist.jpg';"></div><div class="product-info"><h3>Afro Twist</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(14)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="carol-bio.jpg" alt="Carol Bio" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: carol-bio.jpg';"></div><div class="product-info"><h3>Carol Bio</h3><p class="product-price">R$ 65</p><button class="add-cart" onclick="addToCart(15)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="purcific-curl.jpg" alt="Purcific Curl" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: purcific-curl.jpg';"></div><div class="product-info"><h3>Purcific Curl</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(16)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="sleek-bundles.jpg" alt="Sleek Bundles" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: sleek-bundles.jpg';"></div><div class="product-info"><h3>Sleek Bundles</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(17)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="acata-chrochet.jpg" alt="Acata Chrochet" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: acata-chrochet.jpg';"></div><div class="product-info"><h3>Acata Chrochet</h3><p class="product-price">R$ 80</p><button class="add-cart" onclick="addToCart(18)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="cherey-golvo.jpg" alt="Cherey Golvo" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cherey-golvo.jpg';"></div><div class="product-info"><h3>Cherey Golvo</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(19)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="expression-locstar-dread.jpg" alt="Expression Locstar Dread" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: expression-locstar-dread.jpg';"></div><div class="product-info"><h3>Expression Locstar Dread</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(20)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="sleek-bio-vigetal-fatima.jpg" alt="Sleek Bio Vigetal (Fatima)" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: sleek-bio-vigetal-fatima.jpg';"></div><div class="product-info"><h3>Sleek Bio Vigetal (Fatima)</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(21)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="sleek-stunning-girl.jpg" alt="Sleek Stunning Girl" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: sleek-stunning-girl.jpg';"></div><div class="product-info"><h3>Sleek Stunning Girl</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(22)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="cherey-gypsy-braids.jpg" alt="Cherey Gypsy Braids" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cherey-gypsy-braids.jpg';"></div><div class="product-info"><h3>Cherey Gypsy Braids</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(23)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="cherey-boho-curl.jpg" alt="Cherey Boho Curl" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cherey-boho-curl.jpg';"></div><div class="product-info"><h3>Cherey Boho Curl</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(24)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="cherey-french-curl.jpg" alt="Cherey French Curl" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cherey-french-curl.jpg';"></div><div class="product-info"><h3>Cherey French Curl</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(25)">ADD TO CART</button></div></div>
+<div class="product-card"><div class="product-image"><img src="cherey-amy-bio.jpg" alt="Cherey Amy Bio" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cherey-amy-bio.jpg';"></div><div class="product-info"><h3>Cherey Amy Bio</h3><p class="product-price">R$ 65</p><button class="add-cart" onclick="addToCart(26)">ADD TO CART</button></div></div>
+
+</div>
+</section>
+
+<!-- AFRICAN COSMETICS -->
+<section class="products-section" id="cosmetics">
+    <div class="section-heading">
+        <h2>AFRICAN COSMETICS</h2>
+        <span>19 PRODUCTS</span>
+    </div>
+    <div class="product-grid">
+
+<div class="product-card" data-name="Clear men cream 300ml"><div class="product-image"><img src="clear-men-cream-300ml.jpg" alt="Clear Men Cream 300ml" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: clear-men-cream-300ml.jpg';"></div><div class="product-info"><h3>Clear Men Cream 300ml</h3><p class="product-price">R$ 40</p><button class="add-cart" onclick="addToCart(27)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Clear men cream small"><div class="product-image"><img src="clear-men-cream-small.jpg" alt="Clear Men Cream Small" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: clear-men-cream-small.jpg';"></div><div class="product-info"><h3>Clear Men Cream Small</h3><p class="product-price">R$ 25</p><button class="add-cart" onclick="addToCart(28)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Clear men oil"><div class="product-image"><img src="clear-men-oil.jpg" alt="Clear Men Oil" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: clear-men-oil.jpg';"></div><div class="product-info"><h3>Clear Men Oil</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(29)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Clear men soap"><div class="product-image"><img src="clear-men-soap.jpg" alt="Clear Men Soap" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: clear-men-soap.jpg';"></div><div class="product-info"><h3>Clear Men Soap</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(30)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Caro light cream 300ml"><div class="product-image"><img src="caro-light-cream-300ml.jpg" alt="Caro Light Cream 300ml" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: caro-light-cream-300ml.jpg';"></div><div class="product-info"><h3>Caro Light Cream 300ml</h3><p class="product-price">R$ 40</p><button class="add-cart" onclick="addToCart(31)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Caro light cream small"><div class="product-image"><img src="caro-light-cream-small.jpg" alt="Caro Light Cream Small" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: caro-light-cream-small.jpg';"></div><div class="product-info"><h3>Caro Light Cream Small</h3><p class="product-price">R$ 25</p><button class="add-cart" onclick="addToCart(32)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Caro light soap"><div class="product-image"><img src="caro-light-soap.jpg" alt="Caro Light Soap" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: caro-light-soap.jpg';"></div><div class="product-info"><h3>Caro Light Soap</h3><p class="product-price">R$ 25</p><button class="add-cart" onclick="addToCart(33)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Caro light oil"><div class="product-image"><img src="caro-light-oil.jpg" alt="Caro Light Oil" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: caro-light-oil.jpg';"></div><div class="product-info"><h3>Caro Light Oil</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(34)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Cocopulp cream 300ml"><div class="product-image"><img src="cocopulp-cream-300ml.jpg" alt="Cocopulp Cream 300ml" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cocopulp-cream-300ml.jpg';"></div><div class="product-info"><h3>Cocopulp Cream 300ml</h3><p class="product-price">R$ 40</p><button class="add-cart" onclick="addToCart(35)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Cocopulp oil"><div class="product-image"><img src="cocopulp-oil.jpg" alt="Cocopulp Oil" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cocopulp-oil.jpg';"></div><div class="product-info"><h3>Cocopulp Oil</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(36)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Cocopulp soap"><div class="product-image"><img src="cocopulp-soap.jpg" alt="Cocopulp Soap" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: cocopulp-soap.jpg';"></div><div class="product-info"><h3>Cocopulp Soap</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(37)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Miki clear cream big"><div class="product-image"><img src="miki-clear-cream-big.jpg" alt="Miki Clear Cream Big" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: miki-clear-cream-big.jpg';"></div><div class="product-info"><h3>Miki Clear Cream Big</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(38)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Miki clear oil"><div class="product-image"><img src="miki-clear-oil.jpg" alt="Miki Clear Oil" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: miki-clear-oil.jpg';"></div><div class="product-info"><h3>Miki Clear Oil</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(39)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Gluta white lotion big"><div class="product-image"><img src="gluta-white-lotion-big.jpg" alt="Gluta White Lotion Big" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: gluta-white-lotion-big.jpg';"></div><div class="product-info"><h3>Gluta White Lotion Big</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(40)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Gluta white lotion medium"><div class="product-image"><img src="gluta-white-lotion-medium.jpg" alt="Gluta White Lotion Medium" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: gluta-white-lotion-medium.jpg';"></div><div class="product-info"><h3>Gluta White Lotion Medium</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(41)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Pure white gold lotion"><div class="product-image"><img src="pure-white-gold-lotion.jpg" alt="Pure White Gold Lotion" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: pure-white-gold-lotion.jpg';"></div><div class="product-info"><h3>Pure White Gold Lotion</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(42)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Jaune doueuf lotion big"><div class="product-image"><img src="jaune-doueuf-lotion-big.jpg" alt="Jaune Doueuf Lotion Big" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: jaune-doueuf-lotion-big.jpg';"></div><div class="product-info"><h3>Jaune Doueuf Lotion Big</h3><p class="product-price">R$ 100</p><button class="add-cart" onclick="addToCart(43)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Jaune douef lotion medium"><div class="product-image"><img src="jaune-douef-lotion-medium.jpg" alt="Jaune Douef Lotion Medium" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: jaune-douef-lotion-medium.jpg';"></div><div class="product-info"><h3>Jaune Douef Lotion Medium</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(44)">ADD TO CART</button></div></div>
+<div class="product-card" data-name="Top Claire cream"><div class="product-image"><img src="top-claire-cream.jpg" alt="Top Claire Cream" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: top-claire-cream.jpg';"></div><div class="product-info"><h3>Top Claire Cream</h3><p class="product-price">Price to be confirmed</p><button class="add-cart" disabled>PRICE TO BE CONFIRMED</button></div></div>
+
+    </div>
+</section>
+
+
+<!-- AFRICAN FOODS -->
+<section class="products-section" id="african-foods">
+    <div class="section-heading">
+        <h2>AFRICAN FOODS</h2>
+        <span>ADD YOUR FOOD PHOTOS & PRICES</span>
+    </div>
+    <div class="product-toolbar">
+        <p>Shop African food, Ghanaian groceries and everyday essentials.</p>
+        <p>9 products</p>
+    </div>
+    <div class="product-grid">
+        <div class="product-card" data-name="Neat Fufu"><div class="product-image"><img src="neat-fufu.jpg" alt="Neat Fufu" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: neat-fufu.jpg';"></div><div class="product-info"><h3>Neat Fufu</h3><p class="product-price">R$ 80</p><button class="add-cart" onclick="addToCart(45)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Groundnuts Groundnut Peanuts"><div class="product-image"><img src="groundnuts.jpg" alt="Groundnuts" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: groundnuts.jpg';"></div><div class="product-info"><h3>Groundnuts</h3><p class="product-price">R$ 10</p><button class="add-cart" onclick="addToCart(46)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Neat Shito Shito"><div class="product-image"><img src="neat-shito.jpg" alt="Neat Shito" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: neat-shito.jpg';"></div><div class="product-info"><h3>Neat Shito</h3><p class="product-price">R$ 80</p><button class="add-cart" onclick="addToCart(47)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Lipton Tea"><div class="product-image"><img src="lipton-tea.jpg" alt="Lipton Tea" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: lipton-tea.jpg';"></div><div class="product-info"><h3>Lipton</h3><p class="product-price">R$ 20</p><button class="add-cart" onclick="addToCart(48)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Peak Milk"><div class="product-image"><img src="peak-milk.jpg" alt="Peak Milk" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: peak-milk.jpg';"></div><div class="product-info"><h3>Peak Milk</h3><p class="product-price">R$ 25</p><button class="add-cart" onclick="addToCart(49)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Ideal Milk"><div class="product-image"><img src="ideal-milk.jpg" alt="Ideal Milk" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: ideal-milk.jpg';"></div><div class="product-info"><h3>Ideal Milk</h3><p class="product-price">R$ 25</p><button class="add-cart" onclick="addToCart(50)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Milo"><div class="product-image"><img src="milo.jpg" alt="Milo" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: milo.jpg';"></div><div class="product-info"><h3>Milo</h3><p class="product-price">R$ 60</p><button class="add-cart" onclick="addToCart(51)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Neat Banku"><div class="product-image"><img src="neat-banku.jpg" alt="Neat Banku" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: neat-banku.jpg';"></div><div class="product-info"><h3>Neat Banku</h3><p class="product-price">R$ 70</p><button class="add-cart" onclick="addToCart(52)">ADD TO CART</button></div></div>
+        <div class="product-card" data-name="Neat Koko"><div class="product-image"><img src="neat-koko.jpg" alt="Neat Koko" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='Add picture: neat-koko.jpg';"></div><div class="product-info"><h3>Neat Koko</h3><p class="product-price">R$ 50</p><button class="add-cart" onclick="addToCart(53)">ADD TO CART</button></div></div>
+    </div>
+</section>
+
+<!-- CART -->
+<section class="products-section" id="cart">
+    <div class="section-heading"><h2>MY SHOPPING CART</h2></div>
+    <div class="cart-summary">
+        <div>
+            <strong id="cartTotal">Total: R$ 0,00</strong>
+            <div class="cart-items" id="cartItems">Your cart is empty.</div>
+        </div>
+        <strong>Items: <span id="cartCount">0</span></strong>
+    </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="location">
+    <h2>OUR LOCATION / NOSSA LOCALIZAÇÃO</h2>
+    <p>Quality First Ltd serves customers in Brazil. Delivery details and fees will be confirmed separately.</p>
+</section>
+
+<!-- CHECKOUT -->
+<section class="checkout-section" id="checkout">
+    <h2>CHECKOUT / FINALIZAR COMPRA</h2>
+    <p class="checkout-intro">Enter your contact and delivery details. / Informe seus dados de contato e entrega.</p>
+
+    <form id="checkoutForm">
+        <div class="checkout-grid">
+
+            <div class="checkout-field">
+                <label for="customerName">Full Name / Nome completo</label>
+                <input type="text" id="customerName" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="phone">Phone / Telefone</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" placeholder="00000-000" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="state">State / Estado</label>
+                <input type="text" id="state" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="city">City / Cidade</label>
+                <input type="text" id="city" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="address">Street and Number / Rua e número</label>
+                <input type="text" id="address" required>
+            </div>
+
+            <div class="checkout-field">
+                <label for="complement">Complement / Complemento</label>
+                <input type="text" id="complement">
+            </div>
+
+        </div>
+
+        <h3 class="checkout-subheading">Choose Your Payment Method / Escolha a Forma de Pagamento</h3>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="PIX" required>
+            <div><strong>PIX</strong><p>Pay using PIX through Mercado Pago.</p></div>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Credit Card">
+            <div><strong>Credit Card / Cartão de Crédito</strong><p>Pay securely using your credit card.</p></div>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Debit Card">
+            <div><strong>Debit Card / Cartão de Débito</strong><p>Debit card payment, subject to provider support.</p></div>
+        </label>
+
+        <button type="submit" class="checkout-button">
+            CONTINUE TO PAYMENT / CONTINUAR PARA PAGAMENTO
+        </button>
+
+        <div class="checkout-message" id="checkoutMessage"></div>
+
+        <p class="checkout-note">
+            Mercado Pago payment processing must be connected before customers can complete real payments.
+            Do not enter or store card details on this website.
+            Delivery fees will be added when the shipping system is ready.
+        </p>
+    </form>
+</section>
+
+</main>
+
+<section class="customer-chat" id="customer-chat">
+    <h2>MESSAGE QUALITY FIRST LTD</h2>
+    <p>Have a question about a product, price, delivery or your order? Send us a message and our customer service team can assist you.</p>
+    <form class="customer-chat-form" id="customerMessageForm" onsubmit="sendCustomerMessage(event)">
+        <input type="text" id="customerMessageName" placeholder="Your name / Seu nome" required>
+        <input type="email" id="customerMessageEmail" placeholder="Your email (optional) / Seu email (opcional)">
+        <textarea id="customerMessageText" placeholder="Write your message here / Escreva sua mensagem aqui" required></textarea>
+        <button type="submit">SEND MESSAGE ON WHATSAPP</button>
+    </form>
+    <p style="margin-top:10px;font-size:11px">WhatsApp will open with your message ready to send. The shop's WhatsApp number must be added in the website code first.</p>
+</section>
+
+<footer class="footer" id="contact">
+    <div class="footer-content">
+        <div class="footer-about">
+            <h3>QUALITY FIRST LTD</h3>
+            <p>Your shopping destination for quality products from Africa and around the world.</p>
+        </div>
+        <div>
+            <h3>QUICK LINKS</h3>
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#african-market">African Marketplace</a>
+            <a href="#products">Shop Products</a>
+        </div>
+        <div>
+            <h3>CUSTOMER SERVICE</h3>
+            <a href="#location">Our Location</a>
+            <a href="#checkout">Payment Methods</a>
+            <a href="#customer-chat">Message Us</a>
+            <a href="#contact">Contact Details</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Quality First Ltd. All Rights Reserved.
+    </div>
+</footer>
+
+<div class="product-lightbox" id="productLightbox" role="dialog" aria-modal="true" aria-label="Product image preview" onclick="closeProductLightbox(event)">
+    <button class="lightbox-close" type="button" aria-label="Close image" onclick="closeProductLightbox()">&times;</button>
+    <img id="lightboxImage" src="" alt="Enlarged product photo">
+    <div class="lightbox-caption" id="lightboxCaption">Click outside the picture or press Escape to close</div>
+</div>
+
+<script>
+/* PRODUCT IMAGE PREVIEW: click any product photo to see it larger */
+const productLightbox = document.getElementById("productLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxCaption = document.getElementById("lightboxCaption");
+
+document.addEventListener("click", function(event) {
+    const image = event.target.closest(".product-image img");
+    if (!image || !image.getAttribute("src") || image.style.display === "none") return;
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt || "Product photo";
+    lightboxCaption.textContent = image.alt || "Product photo";
+    productLightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+});
+
+function closeProductLightbox(event) {
+    if (event && (event.target === lightboxImage || event.target === lightboxCaption)) return;
+    productLightbox.classList.remove("open");
+    lightboxImage.src = "";
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape" && productLightbox.classList.contains("open")) {
+        closeProductLightbox();
+    }
+});
+
+/* CUSTOMER MESSAGE: enter the shop WhatsApp number below, with country code.
+   Brazil example format: 55 + area code + phone number, digits only. */
+const CUSTOMER_WHATSAPP_NUMBER = ""; // Example: "5511999999999"
+
+function sendCustomerMessage(event) {
+    event.preventDefault();
+    const name = document.getElementById("customerMessageName").value.trim();
+    const email = document.getElementById("customerMessageEmail").value.trim();
+    const message = document.getElementById("customerMessageText").value.trim();
+
+    if (!CUSTOMER_WHATSAPP_NUMBER) {
+        alert("Please add your Quality First Ltd WhatsApp number in the code first. Find CUSTOMER_WHATSAPP_NUMBER and enter your number with country code.");
+        return;
+    }
+    if (!name || !message) {
+        alert("Please enter your name and message.");
+        return;
+    }
+
+    const fullMessage = "Hello Quality First Ltd, my name is " + name +
+        (email ? ". My email is " + email : "") + ". Message: " + message;
+    const whatsappUrl = "https://wa.me/" + CUSTOMER_WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(fullMessage);
+    window.open(whatsappUrl, "_blank", "noopener");
+}
+
+/* UNIFIED PROMOTIONAL PICTURE + VIDEO SLIDER */
+const slides = Array.from(document.querySelectorAll(".promo-slide"));
+const dotsContainer = document.querySelector(".slider-dots");
+let currentSlide = 0;
+let slideTimer = null;
+const IMAGE_DISPLAY_MS = 4000;
+
+slides.forEach((slide, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "slider-dot";
+    dot.setAttribute("aria-label", "Show promotion " + (index + 1));
+    dot.addEventListener("click", () => showSlide(index));
+    dotsContainer.appendChild(dot);
+});
+const dots = Array.from(dotsContainer.querySelectorAll(".slider-dot"));
+
+function scheduleNext(delay) {
+    window.clearTimeout(slideTimer);
+    slideTimer = window.setTimeout(nextSlide, delay);
+}
+
+function showSlide(index) {
+    if (!slides.length) return;
+
+    window.clearTimeout(slideTimer);
+    const previousVideo = slides[currentSlide]?.querySelector("video");
+    if (previousVideo) {
+        previousVideo.pause();
+        previousVideo.onended = null;
+        previousVideo.onerror = null;
+    }
+
+    currentSlide = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+        const active = i === currentSlide;
+        slide.classList.toggle("active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+        dots[i].classList.toggle("active", active);
+        if (active) dots[i].setAttribute("aria-current", "true");
+        else dots[i].removeAttribute("aria-current");
+    });
+
+    const video = slides[currentSlide].querySelector("video");
+    if (video) {
+        video.currentTime = 0;
+        video.onended = nextSlide;
+        video.onerror = () => scheduleNext(IMAGE_DISPLAY_MS);
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(() => scheduleNext(IMAGE_DISPLAY_MS));
+        }
+    } else {
+        scheduleNext(IMAGE_DISPLAY_MS);
+    }
+}
+
+function nextSlide() {
+    showSlide(currentSlide + 1);
+}
+
+showSlide(0);
+/* PRODUCT SEARCH */
+function searchProducts() {
+    const searchTerm = document.getElementById("productSearch")
+        .value.trim().toLowerCase();
+
+    const cards = document.querySelectorAll(".product-card");
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+        const productName = card.innerText.toLowerCase();
+        const dataName = (card.dataset.name || "").toLowerCase();
+        const matches = productName.includes(searchTerm) ||
+                        dataName.includes(searchTerm);
+
+        card.style.display = matches ? "" : "none";
+        if (matches) visibleCount++;
+    });
+
+    document.getElementById("productCount").textContent =
+        visibleCount + " products found / produtos encontrados";
+}
+
+document.getElementById("productSearch")
+.addEventListener("input", searchProducts);
+
+document.getElementById("productSearch")
+.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchProducts();
+        document.getElementById("products").scrollIntoView({behavior:"smooth"});
+    }
+});
+
+/* SHOPPING CART */
+const products = [
+    {name:"Zizi Braid", price:35},
+    {name:"Be You Perfeição", price:100},
+    {name:"All Be You Hair", price:100},
+    {name:"Boho Goddess", price:100},
+    {name:"Sleek Única (Adela)", price:100},
+    {name:"Expression Super Braid (330gm)", price:50},
+    {name:"Expression Rich Braid (230g)", price:35},
+    {name:"Fashion Classic (Bio Fibra)", price:100},
+    {name:"Fashion Classic Carnaval", price:80},
+    {name:"Sleek Miracle", price:120},
+    {name:"ZG Tex", price:40},
+    {name:"Super X", price:15},
+    {name:"Hiper X", price:15},
+    {name:"African Beauty", price:15},
+    {name:"Afro Twist", price:50},
+    {name:"Carol Bio", price:65},
+    {name:"Purcific Curl", price:70},
+    {name:"Sleek Bundles", price:100},
+    {name:"Acata Chrochet", price:80},
+    {name:"Cherey Golvo", price:70},
+    {name:"Expression Locstar Dread", price:50},
+    {name:"Sleek Bio Vigetal (Fatima)", price:100},
+    {name:"Sleek Stunning Girl", price:100},
+    {name:"Cherey Gypsy Braids", price:70},
+    {name:"Cherey Boho Curl", price:50},
+    {name:"Cherey French Curl", price:50},
+    {name:"Cherey Amy Bio", price:65},
+    {name:"Clear men cream 300ml", price:40},
+    {name:"Clear men cream small", price:25},
+    {name:"Clear men oil", price:20},
+    {name:"Clear men soap", price:20},
+    {name:"Caro light cream 300ml", price:40},
+    {name:"Caro light cream small", price:25},
+    {name:"Caro light soap", price:25},
+    {name:"Caro light oil", price:20},
+    {name:"Cocopulp cream 300ml", price:40},
+    {name:"Cocopulp oil", price:20},
+    {name:"Cocopulp soap", price:20},
+    {name:"Miki clear cream big", price:50},
+    {name:"Miki clear oil", price:20},
+    {name:"Gluta white lotion big", price:100},
+    {name:"Gluta white lotion medium", price:70},
+    {name:"Pure white gold lotion", price:100},
+    {name:"Jaune doueuf lotion big", price:100},
+    {name:"Jaune douef lotion medium", price:70},
+    {name:"Top Claire cream", price:null},
+    {name:"Neat Fufu", price:80},
+    {name:"Groundnuts", price:10},
+    {name:"Neat Shito", price:80},
+    {name:"Lipton", price:20},
+    {name:"Peak Milk", price:25},
+    {name:"Ideal Milk", price:25},
+    {name:"Milo", price:60},
+    {name:"Neat Banku", price:70},
+    {name:"Neat Koko", price:50}
+];
+
+let cart = [];
+
+/* ADD COLOUR, LENGTH AND WIG CUSTOMISATION OPTIONS TO ALL 27 HAIR ITEMS */
+function addWigOption(card, label, fieldName, values, required = false) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "wig-option";
+
+    const fieldLabel = document.createElement("label");
+    fieldLabel.textContent = label;
+    wrapper.appendChild(fieldLabel);
+
+    const select = document.createElement("select");
+    select.dataset.option = fieldName;
+    if (required) select.required = true;
+
+    values.forEach((value, index) => {
+        const option = document.createElement("option");
+        option.value = index === 0 ? "" : value;
+        option.textContent = value;
+        option.disabled = index === 0 && required;
+        option.selected = index === 0;
+        select.appendChild(option);
+    });
+
+    wrapper.appendChild(select);
+    card.querySelector(".wig-options").appendChild(wrapper);
+}
+
+function setupWigOptions() {
+    const wigCards = document.querySelectorAll("#products .product-card");
+
+    const colours = [
+        "Choose colour / confirm availability",
+        "1 - Jet Black", "1B - Natural Black", "2 - Dark Brown",
+        "4 - Medium Brown", "27 - Honey Blonde", "30 - Light Auburn",
+        "613 - Blonde", "99J - Burgundy", "Red", "Grey / Silver",
+        "Ombre", "Other colour - ask us"
+    ];
+    const lengths = [
+        "Choose length / confirm availability",
+        "8 inches", "10 inches", "12 inches", "14 inches", "16 inches",
+        "18 inches", "20 inches", "22 inches", "24 inches", "26 inches",
+        "28 inches", "30 inches", "32 inches", "36 inches", "Other length - ask us"
+    ];
+    const styles = [
+        "Choose style / confirm availability", "Straight", "Body wave",
+        "Deep wave", "Loose wave", "Curly", "Kinky / Afro",
+        "Boho", "Braids", "Twist", "Locs / Dreadlocks", "Other style - ask us"
+    ];
+    const laceTypes = [
+        "Not applicable / ask us", "4x4 closure", "5x5 closure",
+        "6x6 closure", "13x4 frontal", "13x6 frontal", "Full lace"
+    ];
+    const densities = [
+        "Not applicable / ask us", "130%", "150%", "180%", "200%", "250%"
+    ];
+    const quantities = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+
+    wigCards.forEach((card, index) => {
+        const info = card.querySelector(".product-info");
+        if (!info || card.querySelector(".wig-options")) return;
+
+        const optionsPanel = document.createElement("div");
+        optionsPanel.className = "wig-options";
+        info.appendChild(optionsPanel);
+
+        addWigOption(card, "COLOUR", "colour", colours, true);
+        addWigOption(card, "LENGTH", "length", lengths, true);
+        addWigOption(card, "STYLE", "style", styles, true);
+        addWigOption(card, "LACE TYPE", "lace", laceTypes);
+        addWigOption(card, "DENSITY", "density", densities);
+        addWigOption(card, "QUANTITY", "quantity", quantities);
+
+        const note = document.createElement("p");
+        note.className = "wig-option-note";
+        note.textContent = "Please choose your options. All colours, lengths and wig specifications are subject to stock confirmation.";
+        optionsPanel.appendChild(note);
+
+        const button = info.querySelector(".add-cart");
+        if (button) button.onclick = () => addToCart(index, card);
+    });
+}
+
+setupWigOptions();
+
+function formatPrice(value) {
+    return value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
+function addToCart(index, card) {
+    const product = products[index];
+
+    if (!product || product.price === null) {
+        alert("The price for this product has not been confirmed yet.");
+        return;
+    }
+
+    const isWig = index < 27;
+    let options = null;
+    let quantity = 1;
+
+    if (isWig) {
+        if (!card) {
+            alert("Please select the wig options before adding this item to your cart.");
+            return;
+        }
+
+        const readOption = name =>
+            card.querySelector(`[data-option="${name}"]`)?.value || "";
+
+        const colour = readOption("colour");
+        const length = readOption("length");
+        const style = readOption("style");
+
+        if (!colour || !length || !style) {
+            alert("Please choose the colour, length and style. Availability will be confirmed before the order is accepted.");
+            return;
+        }
+
+        options = {
+            colour,
+            length,
+            style,
+            lace: readOption("lace") || "Not applicable",
+            density: readOption("density") || "Not applicable"
+        };
+        quantity = Number(readOption("quantity")) || 1;
+    }
+
+    const optionKey = JSON.stringify(options);
+    const existing = cart.find(item =>
+        item.name === product.name &&
+        JSON.stringify(item.options) === optionKey
+    );
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({...product, options, quantity});
+    }
+
+    updateCart();
+    document.getElementById("cart").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function updateCart() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.querySelectorAll("#cartCount").forEach(el => el.textContent = count);
+    document.getElementById("cartTotal").textContent =
+        "Total: " + formatPrice(total);
+
+    const cartItems = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        cartItems.textContent = "Your cart is empty.";
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => {
+        const optionText = item.options
+            ? `<br><small>Colour: ${item.options.colour} | Length: ${item.options.length} | Style: ${item.options.style} | Lace: ${item.options.lace} | Density: ${item.options.density}</small>`
+            : "";
+        return `${item.name} × ${item.quantity} — ${formatPrice(item.price * item.quantity)}${optionText}`;
+    }).join("<br><br>");
+}
+
+/* BRAZILIAN CEP FORMATTING */
+document.getElementById("cep")
+.addEventListener("input", function(event) {
+    let value = event.target.value.replace(/\D/g, "").slice(0, 8);
+
+    if (value.length > 5) {
+        value = value.replace(/^(\d{5})(\d)/, "$1-$2");
+    }
+
+    event.target.value = value;
+});
+
+/* CHECKOUT FORM — DEMONSTRATION ONLY */
+document.getElementById("checkoutForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const form = event.target;
+    if (!form.reportValidity()) return;
+
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add a product first.");
+        document.getElementById("products").scrollIntoView({behavior:"smooth"});
+        return;
+    }
+
+    const payment = form.querySelector(
+        'input[name="payment"]:checked'
+    ).value;
+
+    const message = document.getElementById("checkoutMessage");
+    message.style.display = "block";
+
+    message.innerHTML =
+        "<strong>Your details have been entered.</strong><br>" +
+        "Selected payment method: " + payment + ".<br>" +
+        "Your order is not yet confirmed. Mercado Pago must be connected before a real payment can be made.";
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+</script>
+
+</body>
+</html>
+
